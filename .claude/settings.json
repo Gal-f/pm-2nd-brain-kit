@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls *)",
+      "Bash(mkdir *)",
+      "Bash(date *)",
+      "Bash(bash scripts/python.sh scripts/build_index.py*)",
+      "Bash(python3 scripts/build_index.py*)",
+      "Bash(git status*)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(git config --get *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(bash \"$CLAUDE_PROJECT_DIR/scripts/python.sh\" -c 'import json,sys; sys.stdout.write(json.load(sys.stdin).get(\"tool_input\",{}).get(\"file_path\",\"\").replace(chr(92),\"/\"))' 2>/dev/null); case \"$f\" in *INDEX.md) ;; *.md) bash \"$CLAUDE_PROJECT_DIR/scripts/python.sh\" \"$CLAUDE_PROJECT_DIR/scripts/build_index.py\" >/dev/null 2>&1 ;; esac; true",
+            "async": true,
+            "timeout": 30,
+            "statusMessage": "Rebuilding INDEX.md"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/python.sh\" \"$CLAUDE_PROJECT_DIR/scripts/build_index.py\" >/dev/null 2>&1; true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

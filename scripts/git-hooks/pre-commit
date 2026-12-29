@@ -1,0 +1,10 @@
+#!/bin/bash
+# Regenerate INDEX.md so every commit carries a fresh index, whichever editor
+# made the edits. Soft-fails: an index problem warns but never blocks a commit.
+ROOT="$(git rev-parse --show-toplevel)"
+if bash "$ROOT/scripts/python.sh" "$ROOT/scripts/build_index.py" >/dev/null 2>&1; then
+  git add "$ROOT/INDEX.md"
+else
+  echo "[pre-commit] WARNING: INDEX.md was not refreshed (no working Python 3?)" >&2
+fi
+exit 0
