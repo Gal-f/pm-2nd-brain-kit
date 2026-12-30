@@ -214,7 +214,7 @@ Type `/capture` and the thing you are thinking about right now. A file appears i
 
 #### No notetaker yet?
 
-A few to start with, Gal's personal recommendations: [Granola](https://go.granola.ai/gal-lacks-froind), [Wispr Flow](https://wisprflow.ai/r?GAL225) and [Spinach](https://www.spinach.ai). Each has a free plan, handles Hebrew, English and a mix of the two, names the speakers, and lets you copy the whole transcript. Some of these links are affiliate links, and Gal may earn a small commission.
+A few to start with, Gal's personal recommendations: [Granola](https://go.granola.ai/gal-lacks-froind), [Wispr Flow](https://wisprflow.ai/r?GAL225) and [Spinach](https://www.spinach.ai/?utm_source=gal_lacks_froind&utm_medium=affiliate&utm_campaign=pm_2nd_brain_kit). Each has a free plan, handles Hebrew, English and a mix of the two, names the speakers, and lets you copy the whole transcript. Some of these links are affiliate links, and Gal may earn a small commission.
 
 Or use what you already have: the built-in transcripts in [Zoom](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064927), [Google Meet](https://support.google.com/meet/answer/12849897?hl=en) or [Microsoft Teams](https://support.microsoft.com/en-us/teams/meetings/start-stop-and-download-live-transcripts-in-microsoft-teams-meetings), on paid or work plans.
 
